@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chi tiết khiếu nại</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="app-header__inner">
+      <a class="app-header__back" href="complaint-list.html" aria-label="Quay lại danh sách">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M15 6L9 12L15 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <h1 class="app-header__title">Chi tiết khiếu nại</h1>
+    </div>
+  </header>
+
+  <main class="page page--detail">
+
+    <p class="role-caption">Chủ cửa hàng</p>
+
+    <div class="detail-layout">
+
+      <!-- Complaint summary -->
+      <section class="card detail-card" aria-labelledby="complaint-code">
+        <h2 class="detail-card__code" id="complaint-code">KN-2611-0009</h2>
+        <span class="badge badge--pending detail-card__status">Chờ xử lý</span>
+
+        <dl class="info-list">
+          <div class="info-list__row">
+            <dt class="info-list__label">Mã đơn</dt>
+            <dd class="info-list__value"><a href="#">DH-2611-0027</a></dd>
+          </div>
+          <div class="info-list__row">
+            <dt class="info-list__label">Khách hàng</dt>
+            <dd class="info-list__value">Phạm Minh Khôi</dd>
+          </div>
+          <div class="info-list__row">
+            <dt class="info-list__label">Món</dt>
+            <dd class="info-list__value">Quần jean xanh</dd>
+          </div>
+          <div class="info-list__row">
+            <dt class="info-list__label">Loại khiếu nại</dt>
+            <dd class="info-list__value">Hư hỏng</dd>
+          </div>
+          <div class="info-list__row">
+            <dt class="info-list__label">Ngày tạo</dt>
+            <dd class="info-list__value"><time datetime="2026-11-07T14:25">07/11/2026 · 14:25</time></dd>
+          </div>
+          <div class="info-list__row">
+            <dt class="info-list__label">Người tạo</dt>
+            <dd class="info-list__value">NV Lê Thị Mai</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- Complaint content -->
+      <section class="card content-card" aria-labelledby="content-title">
+        <h2 class="card__title" id="content-title">Nội dung khiếu nại</h2>
+
+        <h3 class="content-card__subtitle">Mô tả phản ánh</h3>
+        <p class="content-card__text">Khách phản ánh quần jean xanh bị phai màu sau khi giặt.</p>
+
+        <dl class="info-list">
+          <div class="info-list__row">
+            <dt class="info-list__label">Kết quả sơ bộ</dt>
+            <dd class="info-list__value">Không khớp</dd>
+          </div>
+          <div class="info-list__row">
+            <dt class="info-list__label">Ghi chú</dt>
+            <dd class="info-list__value">Màu quần khi tiếp nhận đồng đều, chưa có dấu hiệu phai.</dd>
+          </div>
+        </dl>
+
+        <a class="btn btn--outline" href="#">Xem tình trạng ban đầu</a>
+      </section>
+
+    </div>
+
+    <!-- Actions -->
+    <div class="page-actions">
+      <button class="btn btn--primary" type="button">Không xử lý</button>
+      <button class="btn btn--primary" type="button">Xác nhận xử lý</button>
+    </div>
+
+  </main>
+
+</body>
+</html>
