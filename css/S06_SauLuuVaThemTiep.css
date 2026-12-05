@@ -21,7 +21,7 @@
   --radius-card: 16px;
   --radius-control: 12px;
   --radius-pill: 999px;
-  --font-base: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-base: sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -58,6 +58,9 @@ button { cursor: pointer; }
   flex-direction: column;
   gap: 12px;
 }
+
+/* Các khối con không bị co lại khi khung có chiều cao cố định */
+.screen__body > * { flex-shrink: 0; }
 
 /* Tablet / desktop: hiển thị trong khung điện thoại ở giữa trang */
 @media (min-width: 768px) {
