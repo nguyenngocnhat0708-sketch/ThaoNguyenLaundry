@@ -1,0 +1,69 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S06 · Thêm đồ thừa</title>
+  <link rel="stylesheet" href="../css/S06_SauLuuVaThemTiep.css">
+</head>
+<body>
+<main class="screen">
+  <header class="app-bar">
+    <button class="app-bar__back" type="button" aria-label="Quay lại"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <h1 class="app-bar__title">Thêm đồ thừa</h1>
+  </header>
+
+  <div class="screen__body">
+    <section class="card">
+      <h2 class="card__title">Món đã khai báo · 4 món</h2>
+      <ul class="declared-list">
+        <li>QA-0201</li>
+        <li>QA-0202</li>
+        <li>QA-0203</li>
+        <li>QA-0204</li>
+      </ul>
+    </section>
+
+    <form class="card" id="leftover-form" novalidate>
+      <h2 class="card__title">Nhận dạng đồ thừa</h2>
+
+      <div class="field">
+        <label class="field__label" for="desc">Mô tả <span class="required">*</span></label>
+        <textarea class="textarea" id="desc" name="desc" placeholder="Nhập mô tả nhận dạng" required></textarea>
+        <p class="field__hint">Mô tả loại, màu, kích cỡ, nhãn hiệu hoặc dấu hiệu riêng nếu có.</p>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="location">Vị trí lưu kho</label>
+        <input class="input" id="location" name="location" type="text" placeholder="Nhập vị trí lưu kho">
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="found-at">Thời gian tìm thấy</label>
+        <input class="input" id="found-at" name="found-at" type="text" value="08/11/2026 · 09:45">
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="note">Ghi chú</label>
+        <textarea class="textarea" id="note" name="note" placeholder="Thông tin bổ sung (không bắt buộc)"></textarea>
+      </div>
+    </form>
+
+    <section class="card">
+      <h2 class="card__title">Ảnh minh chứng * · 0/5</h2>
+      <div class="upload__buttons">
+        <button class="btn btn--sm" type="button">Chụp ảnh</button>
+        <button class="btn btn--sm" type="button">Chọn ảnh</button>
+      </div>
+      <p class="field__hint">Ít nhất 1 ảnh. JPG/PNG · Tối đa 5 MB/ảnh · 5 ảnh/đồ.</p>
+    </section>
+  </div>
+
+  <footer class="action-bar">
+    <button class="btn btn--primary" type="submit" form="leftover-form">Lưu</button>
+    <button class="btn" type="button">Lưu và thêm tiếp</button>
+    <button class="btn" type="button">Hủy</button>
+  </footer>
+</main>
+</body>
+</html>

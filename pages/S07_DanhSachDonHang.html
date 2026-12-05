@@ -1,0 +1,72 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S07 · Danh sách đơn hàng</title>
+  <link rel="stylesheet" href="../css/S07_DanhSachDonHang.css">
+</head>
+<body>
+<main class="screen">
+  <header class="app-bar">
+    <button class="app-bar__back" type="button" aria-label="Quay lại"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <h1 class="app-bar__title">Đơn hàng</h1>
+    <button class="app-bar__action" type="button">Tạo đơn</button>
+  </header>
+
+  <div class="screen__body">
+    <div class="tabs" role="tablist">
+      <button class="tabs__tab" role="tab" aria-selected="true" type="button">Tất cả đơn</button>
+      <button class="tabs__tab" role="tab" aria-selected="false" type="button">Cần xử lý · 3</button>
+    </div>
+
+    <div class="search-row">
+      <label class="search">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="visually-hidden">Tìm đơn hàng</span>
+        <input type="search" placeholder="Mã đơn hoặc khách hàng">
+      </label>
+      <button class="icon-btn" type="button" aria-label="Bộ lọc">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+
+    <nav class="chips" aria-label="Lọc theo trạng thái">
+      <button class="chip" type="button" aria-pressed="true">Tất cả</button>
+      <button class="chip" type="button" aria-pressed="false">Đang ghi nhận</button>
+      <button class="chip" type="button" aria-pressed="false">Chờ xác nhận</button>
+      <button class="chip" type="button" aria-pressed="false">Đang xử lý</button>
+    </nav>
+
+    <p class="list-meta">Mới nhất trước · 86 đơn hàng</p>
+
+    <ul class="order-list">
+      <li><button class="order-card" type="button">
+        <span class="order-card__main"><span class="order-card__code">DH-2611-0051</span><br><span class="order-card__customer">Lê Thu Hà · 06/11/2026</span></span>
+        <span class="order-card__side"><span class="order-card__amount">185.000 ₫</span><span class="badge">Đang ghi nhận</span></span>
+        <svg class="order-card__chevron" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li>
+      <li><button class="order-card" type="button">
+        <span class="order-card__main"><span class="order-card__code">DH-2611-0054</span><br><span class="order-card__customer">Phạm Quốc Việt · 08/11/2026</span></span>
+        <span class="order-card__side"><span class="order-card__amount">96.000 ₫</span><span class="badge">Đang ghi nhận</span></span>
+        <svg class="order-card__chevron" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li>
+      <li><button class="order-card" type="button">
+        <span class="order-card__main"><span class="order-card__code">DH-2611-0053</span><br><span class="order-card__customer">Đỗ Minh Châu · 07/11/2026</span></span>
+        <span class="order-card__side"><span class="order-card__amount">250.000 ₫</span><span class="badge badge--warning">Chờ khách xác nhận</span></span>
+        <svg class="order-card__chevron" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li>
+      <li><button class="order-card" type="button">
+        <span class="order-card__main"><span class="order-card__code">DH-2611-0049</span><br><span class="order-card__customer">Vũ Gia Bảo · 04/11/2026</span></span>
+        <span class="order-card__side"><span class="order-card__amount">142.000 ₫</span><span class="badge badge--success">Hoàn tất</span></span>
+        <svg class="order-card__chevron" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li>
+      <li><button class="order-card" type="button">
+        <span class="order-card__main"><span class="order-card__code">DH-2610-0127</span><br><span class="order-card__customer">Lê Thu Hà · 28/10/2026</span></span>
+        <span class="order-card__side"><span class="order-card__amount">320.000 ₫</span><span class="badge">Đã giao</span></span>
+        <svg class="order-card__chevron" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li>
+      <li><button class="order-card" type="button">
+        <span class="order-card__main"><span class="order-card__code">DH-2610-0111</span><br><span class="order-card__customer">Hoàng Bích Ngọc · 26/10/2026</span></span>
+        <span class="order-card__side"><span class="order-card__amount">78.000 ₫</span><span class="badge">Đã hủy</span></span>
+        <svg class="order-card__chevron" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li>
+    </ul>
+  </div>
+</main>
+</body>
+</html>

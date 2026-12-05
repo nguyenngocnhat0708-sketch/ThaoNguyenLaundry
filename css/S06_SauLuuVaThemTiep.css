@@ -1,0 +1,174 @@
+﻿/* ===== common.css: token, reset, layout, thành phần dùng chung ===== */
+:root {
+  --color-primary: #0b7dbd;
+  --color-primary-dark: #086aa3;
+  --color-primary-soft: #e4f1fa;
+  --color-bg: #f2f6f9;
+  --color-surface: #ffffff;
+  --color-border: #dfe6ec;
+  --color-text: #14213a;
+  --color-text-muted: #5f6e80;
+  --color-text-placeholder: #9aa6b4;
+  --color-required: #d92d20;
+
+  --status-neutral-bg: #e9edf2;
+  --status-neutral-text: #2b3748;
+  --status-warning-bg: #fff1dc;
+  --status-warning-text: #b54708;
+  --status-success-bg: #def5e5;
+  --status-success-text: #146c43;
+
+  --radius-card: 16px;
+  --radius-control: 12px;
+  --radius-pill: 999px;
+  --font-base: sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: var(--font-base);
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ===== Khung màn hình (mobile-first) ===== */
+.screen {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--color-bg);
+}
+.screen__body {
+  flex: 1;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Các khối con không bị co lại khi khung có chiều cao cố định */
+.screen__body > * { flex-shrink: 0; }
+
+/* Tablet / desktop: hiển thị trong khung điện thoại ở giữa trang */
+@media (min-width: 768px) {
+  body { background: #e3e9ef; padding: 32px 16px; }
+  .screen {
+    width: 100%;
+    max-width: 390px;
+    height: 844px;
+    min-height: 0;
+    margin: 0 auto;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: 28px;
+    box-shadow: 0 8px 24px rgba(20, 33, 58, .08);
+  }
+  .screen__body { overflow-y: auto; }
+}
+
+/* ===== App bar ===== */
+.app-bar {
+  display: flex; align-items: center; gap: 8px;
+  height: 56px; padding: 0 16px;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky; top: 0; z-index: 2;
+}
+.app-bar__back {
+  display: grid; place-items: center;
+  width: 32px; height: 32px; margin-left: -4px;
+  border: 0; background: none; border-radius: 8px;
+}
+.app-bar__title { font-size: 17px; font-weight: 600; flex: 1; }
+.app-bar__action {
+  border: 0; background: none; padding: 6px 0;
+  font-size: 15px; font-weight: 600; color: var(--color-primary);
+}
+
+/* ===== Card ===== */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 16px;
+}
+.card__title { font-size: 17px; font-weight: 700; }
+
+/* ===== Badge ===== */
+.badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 13px; font-weight: 600; white-space: nowrap;
+  background: var(--status-neutral-bg); color: var(--status-neutral-text);
+}
+.badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.badge--warning { background: var(--status-warning-bg); color: var(--status-warning-text); }
+.badge--success { background: var(--status-success-bg); color: var(--status-success-text); }
+
+/* ===== Button + action bar ===== */
+.btn {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; height: 48px;
+  border-radius: var(--radius-control);
+  border: 1.5px solid var(--color-primary);
+  font-size: 15px; font-weight: 600;
+  background: var(--color-surface); color: var(--color-primary);
+}
+.btn--primary { background: var(--color-primary); color: #fff; }
+.btn--primary:hover { background: var(--color-primary-dark); }
+.btn--sm { height: 40px; }
+
+.action-bar {
+  position: sticky; bottom: 0;
+  display: flex; flex-direction: column; gap: 10px;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+}
+
+/* ===== Mô tả dạng nhãn - giá trị (dùng ở S08) ===== */
+.info-list { display: grid; gap: 10px; margin: 12px 0 0; }
+.info-row { display: grid; grid-template-columns: 112px 1fr; align-items: baseline; gap: 8px; }
+.info-row dt { color: var(--color-text-muted); font-size: 14px; }
+.info-row dd { margin: 0; font-size: 15px; font-weight: 600; }
+
+/* ===== s06.css: Thêm đồ thừa (sau Lưu và thêm tiếp) ===== */
+.declared-list { margin-top: 4px; }
+.declared-list li {
+  padding: 12px 0; font-size: 15px; font-weight: 700;
+  border-bottom: 1px solid var(--color-border);
+}
+.declared-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+
+.field { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; }
+.field__label { font-size: 13px; font-weight: 600; }
+.field__label .required { color: var(--color-required); }
+.field__hint { font-size: 13px; color: var(--color-text-muted); }
+
+.input, .textarea {
+  width: 100%; padding: 12px 14px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  font-size: 15px;
+}
+.input { height: 48px; }
+.textarea { min-height: 92px; resize: vertical; }
+.input::placeholder, .textarea::placeholder { color: var(--color-text-placeholder); }
+.input:focus, .textarea:focus { outline: 2px solid var(--color-primary-soft); border-color: var(--color-primary); }
+
+.upload__buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0 10px; }
