@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chi tiết đơn hàng</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Shared SVG symbols -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="icon-shirt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>
+    </symbol>
+  </svg>
+
+  <header class="app-header">
+    <div class="app-header__inner">
+      <a class="app-header__back" href="#" aria-label="Quay lại">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M15 6L9 12L15 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <h1 class="app-header__title">Chi tiết đơn hàng</h1>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="order-layout">
+
+      <!-- Left column: order, customer, latest confirmation request -->
+      <div class="order-layout__column">
+
+        <section class="card order-card" aria-labelledby="order-code">
+          <div class="order-card__head">
+            <h2 class="order-card__code" id="order-code">DH-2611-0057</h2>
+            <span class="badge badge--verify">Chờ khách xác nhận</span>
+          </div>
+
+          <dl class="info-list info-list--wide">
+            <div class="info-list__row">
+              <dt class="info-list__label">Ngày tiếp nhận</dt>
+              <dd class="info-list__value"><time datetime="2026-11-06">06/11/2026</time></dd>
+            </div>
+            <div class="info-list__row">
+              <dt class="info-list__label">Ngày hẹn trả</dt>
+              <dd class="info-list__value"><time datetime="2026-11-10">10/11/2026</time></dd>
+            </div>
+            <div class="info-list__row">
+              <dt class="info-list__label">Tổng tiền</dt>
+              <dd class="info-list__value info-list__value--money">200.000 ₫</dd>
+            </div>
+            <div class="info-list__row">
+              <dt class="info-list__label">Người tiếp nhận</dt>
+              <dd class="info-list__value">Ngô Thị Hạnh</dd>
+            </div>
+            <div class="info-list__row">
+              <dt class="info-list__label">Ghi chú</dt>
+              <dd class="info-list__value"></dd>
+            </div>
+          </dl>
+        </section>
+
+        <a class="card customer-card" href="#" aria-label="Xem khách hàng Hoàng Gia Bảo">
+          <div class="customer">
+            <span class="avatar" aria-hidden="true">HB</span>
+            <div class="customer__info">
+              <p class="customer__name">Hoàng Gia Bảo</p>
+              <p class="customer__phone">0938 215 604</p>
+            </div>
+          </div>
+          <svg class="customer-card__chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M5.75 3.5L10.25 8L5.75 12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+
+        <section class="card request-card" aria-labelledby="request-title">
+          <h2 class="card__title card__title--md" id="request-title">Yêu cầu xác nhận gần nhất</h2>
+
+          <dl class="info-list info-list--wide info-list--compact">
+            <div class="info-list__row">
+              <dt class="info-list__label">Kênh gửi</dt>
+              <dd class="info-list__value">Mã QR</dd>
+            </div>
+            <div class="info-list__row">
+              <dt class="info-list__label">Thời điểm gửi</dt>
+              <dd class="info-list__value"><time datetime="2026-11-07T15:20">07/11/2026 · 15:20</time></dd>
+            </div>
+            <div class="info-list__row">
+              <dt class="info-list__label">Hạn hiệu lực</dt>
+              <dd class="info-list__value">08/11/2026 · 15:20 (còn 17 giờ)</dd>
+            </div>
+            <div class="info-list__row">
+              <dt class="info-list__label">Phản hồi</dt>
+              <dd class="info-list__value">Chờ phản hồi</dd>
+            </div>
+          </dl>
+        </section>
+      </div>
+
+      <!-- Right column: items -->
+      <section class="order-layout__column" aria-labelledby="items-title">
+        <h2 class="section-label" id="items-title">Danh sách món (4)</h2>
+
+        <ul class="item-list">
+          <li class="card item-card">
+            <span class="icon-tile" aria-hidden="true"><svg><use href="#icon-shirt"/></svg></span>
+            <div>
+              <p class="item-card__code">QA-0101</p>
+              <span class="badge badge--normal">Bình thường</span>
+            </div>
+            <p class="item-card__price">40.000 ₫</p>
+          </li>
+          <li class="card item-card">
+            <span class="icon-tile" aria-hidden="true"><svg><use href="#icon-shirt"/></svg></span>
+            <div>
+              <p class="item-card__code">QA-0102</p>
+              <span class="badge badge--abnormal">Bất thường</span>
+            </div>
+            <p class="item-card__price">70.000 ₫</p>
+          </li>
+          <li class="card item-card">
+            <span class="icon-tile" aria-hidden="true"><svg><use href="#icon-shirt"/></svg></span>
+            <div>
+              <p class="item-card__code">QA-0103</p>
+              <span class="badge badge--normal">Bình thường</span>
+            </div>
+            <p class="item-card__price">55.000 ₫</p>
+          </li>
+          <li class="card item-card">
+            <span class="icon-tile" aria-hidden="true"><svg><use href="#icon-shirt"/></svg></span>
+            <div>
+              <p class="item-card__code">QA-0104</p>
+              <span class="badge badge--normal">Bình thường</span>
+            </div>
+            <p class="item-card__price">35.000 ₫</p>
+          </li>
+        </ul>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="action-bar">
+    <div class="action-bar__inner">
+      <p class="notice" role="status">
+        <svg class="notice__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M12 16v-4M12 8h.01"/>
+        </svg>
+        <span>Đang chờ khách xác nhận tình trạng ban đầu. Các thao tác chỉnh sửa tạm khóa.</span>
+      </p>
+      <button class="btn btn--primary" type="button" disabled>Chờ khách xác nhận</button>
+    </div>
+  </footer>
+
+</body>
+</html>
