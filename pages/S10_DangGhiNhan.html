@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chi tiết đơn hàng</title>
+    <link rel="stylesheet" href="../css/S10_DangGhiNhan.css" />
+  </head>
+  <body>
+    <div class="screen">
+      <header class="app-header">
+        <button class="app-header__back" type="button" aria-label="Quay lại">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+        <h1 class="app-header__title">Chi tiết đơn hàng</h1>
+      </header>
+
+      <main class="content">
+        <div class="form">
+          <!-- Thông tin đơn -->
+          <section class="card order-card" aria-labelledby="order-code">
+            <div class="order-card__head">
+              <h2 class="order-card__code" id="order-code">DH-2611-0042</h2>
+              <span class="badge"
+                ><span class="badge__dot"></span>Đang ghi nhận</span
+              >
+            </div>
+            <dl class="order-card__meta">
+              <div class="order-card__row">
+                <dt>Ngày tiếp nhận</dt>
+                <dd>05/11/2026</dd>
+              </div>
+              <div class="order-card__row">
+                <dt>Ngày hẹn trả</dt>
+                <dd>09/11/2026</dd>
+              </div>
+              <div class="order-card__row">
+                <dt>Tổng tiền</dt>
+                <dd class="is-money" id="order-total">185.000 đ</dd>
+              </div>
+              <div class="order-card__row">
+                <dt>Người tiếp nhận</dt>
+                <dd>Trần Thị Lan</dd>
+              </div>
+              <div class="order-card__row">
+                <dt>Ghi chú</dt>
+                <dd></dd>
+              </div>
+            </dl>
+          </section>
+
+          <!-- Khách hàng -->
+          <a class="customer" href="#" aria-label="Xem thông tin khách hàng">
+            <span class="customer__avatar" aria-hidden="true">NL</span>
+            <span class="customer__info">
+              <span class="customer__name">Nguyễn Thị Lan</span>
+              <span class="customer__phone">0903 421 876</span>
+            </span>
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </a>
+
+          <!-- Danh sách món -->
+          <section aria-labelledby="items-title">
+            <h2 class="section-title" id="items-title">
+              Danh sách món (<span id="item-count">4</span>)
+            </h2>
+            <ul class="items" id="item-list">
+              <li>
+                <a
+                  class="item"
+                  href="S09_GhiNhanTinhTrang.html"
+                  data-price="45000"
+                >
+                  <span class="item__icon"
+                    ><svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"
+                      /></svg
+                  ></span>
+                  <span class="item__body">
+                    <span class="item__code">SP-0101</span>
+                    <span class="tag tag--ok">Bình thường</span>
+                  </span>
+                  <span class="item__price">45.000 đ</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="item"
+                  href="S09_GhiNhanTinhTrang.html?status=abnormal"
+                  data-price="60000"
+                >
+                  <span class="item__icon"
+                    ><svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"
+                      /></svg
+                  ></span>
+                  <span class="item__body">
+                    <span class="item__code">SP-0102</span>
+                    <span class="tag tag--bad">Bất thường</span>
+                  </span>
+                  <span class="item__price">60.000 đ</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="item"
+                  href="S09_GhiNhanTinhTrang.html"
+                  data-price="55000"
+                >
+                  <span class="item__icon"
+                    ><svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"
+                      /></svg
+                  ></span>
+                  <span class="item__body">
+                    <span class="item__code">SP-0103</span>
+                    <span class="tag tag--ok">Bình thường</span>
+                  </span>
+                  <span class="item__price">55.000 đ</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="item"
+                  href="S09_GhiNhanTinhTrang.html"
+                  data-price="25000"
+                >
+                  <span class="item__icon"
+                    ><svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"
+                      /></svg
+                  ></span>
+                  <span class="item__body">
+                    <span class="item__code">SP-0104</span>
+                    <span class="tag tag--ok">Bình thường</span>
+                  </span>
+                  <span class="item__price">25.000 đ</span>
+                </a>
+              </li>
+            </ul>
+          </section>
+        </div>
+      </main>
+
+      <footer class="actions">
+        <button class="btn btn--primary" type="button">
+          Gửi yêu cầu xác nhận
+        </button>
+        <button class="btn btn--outline" type="button" id="open-add">
+          Thêm quần áo
+        </button>
+      </footer>
+    </div>
+
+    <!-- Popup: Thêm quần áo -->
+    <dialog
+      class="modal modal--form"
+      id="add-dialog"
+      aria-labelledby="add-title"
+    >
+      <form class="modal__body" id="add-form">
+        <div class="modal__head">
+          <h2 class="modal__title" id="add-title">Thêm quần áo</h2>
+          <button
+            class="modal__close"
+            type="button"
+            id="add-close"
+            aria-label="Đóng"
+          >
+            <svg
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+        <p class="modal__sub">Đơn DH-2611-0042</p>
+        <span class="badge"><span class="badge__dot"></span>Đang ghi nhận</span>
+
+        <div class="field">
+          <label class="field__label" for="add-type"
+            >Loại quần áo <span class="req">*</span></label
+          >
+          <input
+            class="input"
+            id="add-type"
+            name="type"
+            type="text"
+            placeholder="Ví dụ: Áo sơ mi, Quần tây, Váy..."
+            required
+          />
+        </div>
+        <div class="field">
+          <label class="field__label" for="add-color"
+            >Màu sắc <span class="req">*</span></label
+          >
+          <input
+            class="input"
+            id="add-color"
+            name="color"
+            type="text"
+            placeholder="Trắng"
+            required
+          />
+        </div>
+        <div class="field">
+          <label class="field__label" for="add-service"
+            >Dịch vụ <span class="req">*</span></label
+          >
+          <div class="select">
+            <select id="add-service" name="service">
+              <option value="12000/kg">Giặt quần áo dân sinh</option>
+              <option value="50000/cái">Giặt áo vest, áo dạ hội</option>
+              <option value="17000/kg">Giặt chăn mền, ga, rèn</option>
+              <option value="20000-150000/con">Giặt gấu bông</option>
+              <option value="30000-50000/Đôi">Giặt giày thể thao</option>
+              <option value="25000 - 150000">Giặt áo phao, topper</option>
+              <option value="10000/cái">Ủi</option>
+              <option>Tẩy vết bẩn</option>
+            </select>
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </div>
+        </div>
+        <div class="price-box">
+          <span>Đơn giá dịch vụ</span>
+          <strong id="add-price">45.000 đ</strong>
+        </div>
+        <div class="field">
+          <label class="field__label" for="add-note">Ghi chú</label>
+          <textarea class="textarea" id="add-note" name="note">
+Ưu tiên giặt riêng đồ trắng.</textarea
+          >
+        </div>
+
+        <div class="modal__actions">
+          <button class="btn btn--primary" type="submit">Thêm</button>
+          <button class="btn btn--outline" type="button" id="add-cancel">
+            Hủy
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="../js/S10_DangGhiNhan.js"></script>
+  </body>
+</html>

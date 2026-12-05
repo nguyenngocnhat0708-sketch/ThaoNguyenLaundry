@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ghi nhận tình trạng</title>
+    <link rel="stylesheet" href="../css/S09_GhiNhanTinhTrang.css" />
+  </head>
+  <body>
+    <div class="screen">
+      <header class="app-header">
+        <a
+          class="app-header__back"
+          href="S10_DangGhiNhan.html"
+          aria-label="Quay lại"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </a>
+        <h1 class="app-header__title">Ghi nhận tình trạng</h1>
+      </header>
+
+      <main class="content">
+        <form
+          id="condition-form"
+          data-save-href="S10_DangGhiNhan.html"
+          class="form"
+          action="#"
+          method="post"
+          novalidate
+        >
+          <!-- Thông tin món đồ -->
+          <section class="card item-card" aria-labelledby="item-title">
+            <h2 class="item-card__title" id="item-title">SP-0101 · Áo sơ mi</h2>
+            <dl class="item-card__meta">
+              <div class="item-card__row">
+                <dt>Màu sắc</dt>
+                <dd>Trắng</dd>
+              </div>
+              <div class="item-card__row">
+                <dt>Mã đơn</dt>
+                <dd>DH-2611-0042</dd>
+              </div>
+            </dl>
+            <span class="badge"
+              ><span class="badge__dot"></span>Đang ghi nhận</span
+            >
+          </section>
+
+          <!-- Tình trạng ban đầu -->
+          <section class="card condition" aria-labelledby="cond-title">
+            <h2 class="card__title" id="cond-title">Tình trạng ban đầu</h2>
+
+            <fieldset class="field">
+              <legend class="field__label">
+                Tình trạng <span class="req">*</span>
+              </legend>
+              <div class="segmented">
+                <label class="segmented__item">
+                  <input type="radio" name="status" value="normal" checked />
+                  <span class="segmented__box"
+                    ><span class="segmented__radio"></span>Bình thường</span
+                  >
+                </label>
+                <label class="segmented__item">
+                  <input type="radio" name="status" value="abnormal" />
+                  <span class="segmented__box"
+                    ><span class="segmented__radio"></span>Bất thường</span
+                  >
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="abnormal">
+              <div class="field">
+                <label class="field__label" for="abnormal-type"
+                  >Loại bất thường <span class="req">*</span></label
+                >
+                <div class="select">
+                  <select id="abnormal-type" name="abnormal_type">
+                    <option>Rách</option>
+                    <option>Lem màu</option>
+                    <option>Phai màu/Ố vàng</option>
+                    <option>Cháy/thủng</option>
+                    <option>Hỏng khóa/Đứt cúc/Bung đường may</option>
+                    <option>Khác</option>
+                  </select>
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </div>
+              </div>
+              <div class="field">
+                <label class="field__label" for="abnormal-desc"
+                  >Mô tả chi tiết <span class="req">*</span></label
+                >
+                <textarea
+                  id="abnormal-desc"
+                  class="textarea textarea--lg"
+                  name="abnormal_desc"
+                  placeholder="Ví dụ: Rách khoảng 2 cm tại đường may túi sau bên phải; mép chỉ đã sờn."
+                ></textarea>
+              </div>
+              <div class="field">
+                <label class="field__label" for="abnormal-pos">Vị trí</label>
+                <input
+                  id="abnormal-pos"
+                  class="input"
+                  type="text"
+                  name="abnormal_pos"
+                  placeholder="Ví dụ: Túi sau bên phải"
+                />
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="risk">
+                <span class="field__label" id="risk-label">Rủi ro</span>
+                <label class="switch">
+                  <input
+                    type="checkbox"
+                    name="risk"
+                    role="switch"
+                    aria-labelledby="risk-label"
+                  />
+                  <span class="switch__pill"
+                    ><span class="switch__text switch__text--off">Tắt</span
+                    ><span class="switch__text switch__text--on"
+                      >Bật</span
+                    ></span
+                  >
+                </label>
+              </div>
+            </div>
+
+            <div class="risk-detail">
+              <div class="field">
+                <label class="field__label" for="risk-desc"
+                  >Mô tả rủi ro <span class="req">*</span></label
+                >
+                <textarea
+                  id="risk-desc"
+                  class="textarea textarea--lg"
+                  name="risk_desc"
+                  placeholder="Ví dụ: Đường may có thể bung rộng khi xử lý. Cần kiểm tra và thao tác nhẹ tại túi sau"
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="note">Ghi chú</label>
+              <textarea
+                id="note"
+                class="textarea"
+                name="note"
+                placeholder="Thông tin thêm (không bắt buộc)"
+              ></textarea>
+            </div>
+          </section>
+
+          <!-- Ảnh ghi nhận (Bình thường: tùy chọn; Bất thường: bắt buộc) -->
+          <section class="card photos" aria-labelledby="photo-title">
+            <h2 class="card__title" id="photo-title">
+              Ảnh ghi nhận<span id="photo-optional"> (tùy chọn)</span>
+            </h2>
+            <p class="photos__count">
+              Ảnh minh chứng<span id="photo-star" hidden> *</span> ·
+              <span id="photo-count">0</span>/5
+            </p>
+            <div id="photo-required-wrap" hidden>
+              <p class="photos__error" id="photo-required" role="alert">
+                Vui lòng thêm ít nhất 1 ảnh minh chứng.
+              </p>
+            </div>
+            <div class="photos__actions">
+              <button class="btn btn--outline" type="button" id="btn-camera">
+                Chụp ảnh
+              </button>
+              <button class="btn btn--outline" type="button" id="btn-gallery">
+                Chọn ảnh
+              </button>
+            </div>
+            <input
+              type="file"
+              id="photo-camera"
+              accept="image/jpeg,image/png"
+              capture="environment"
+              hidden
+            />
+            <input
+              type="file"
+              id="photo-gallery"
+              accept="image/jpeg,image/png"
+              multiple
+              hidden
+            />
+            <p class="photos__error" id="photo-msg" role="alert" hidden></p>
+            <ul class="photos__list" id="photo-list"></ul>
+            <p class="photos__hint">JPG/PNG · Tối đa 5 MB/ảnh · 5 ảnh/món</p>
+            <p class="photos__hint" id="photo-normal-hint">
+              Bình thường không bắt buộc ảnh hoặc ghi chú.
+            </p>
+          </section>
+        </form>
+      </main>
+
+      <footer class="actions">
+        <button class="btn btn--primary" type="submit" form="condition-form">
+          Lưu
+        </button>
+        <button class="btn btn--outline" type="button" id="open-discard">
+          Hủy
+        </button>
+      </footer>
+    </div>
+
+    <!-- Popup xác nhận hủy thay đổi -->
+    <dialog class="modal" id="discard-dialog" aria-labelledby="discard-title">
+      <div class="modal__body">
+        <h2 class="modal__title" id="discard-title">Hủy thay đổi?</h2>
+        <p class="modal__text">
+          Những thay đổi chưa lưu sẽ bị mất. Thông tin và lịch sử đã lưu vẫn
+          được giữ nguyên.
+        </p>
+        <div class="modal__actions">
+          <button class="btn btn--primary" type="button" id="discard-continue">
+            Tiếp tục chỉnh sửa
+          </button>
+          <button
+            class="btn btn--outline"
+            type="button"
+            id="discard-confirm"
+            data-href="S10_DangGhiNhan.html"
+          >
+            Hủy thay đổi
+          </button>
+        </div>
+      </div>
+    </dialog>
+
+    <script src="../js/S09_GhiNhanTinhTrang.js"></script>
+    <script src="../js/photos.js"></script>
+  </body>
+</html>
