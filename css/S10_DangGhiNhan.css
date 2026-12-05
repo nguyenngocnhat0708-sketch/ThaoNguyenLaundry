@@ -3,20 +3,20 @@
 /* ================= PHẦN CHUNG (tokens, layout, header, form, nút, popup) ================= */
 /* ===== Design tokens ===== */
 :root {
-  --primary: #0b6fb8;
-  --primary-soft: #e3f1fb;
-  --primary-border: #7bb6e0;
-  --text: #1a1f26;
-  --text-muted: #6b7684;
-  --border: #d5dbe3;
-  --bg-page: #f3f5f8;
-  --bg-card: #ffffff;
-  --info-bg: #e8f4fc;
-  --info-border: #b9dcf3;
-  --danger: #d92d20;
-  --radius-card: 12px;
-  --radius-control: 8px;
-  --font: "sans-serif", "Segoe UI", system-ui, -apple-system, Roboto, Arial;
+  --primary: var(--ds-primary);
+  --primary-soft: var(--ds-primary-soft);
+  --primary-border: var(--ds-primary-border);
+  --text: var(--ds-text);
+  --text-muted: var(--ds-text-muted);
+  --border: var(--ds-border);
+  --bg-page: var(--ds-page);
+  --bg-card: var(--ds-surface);
+  --info-bg: var(--ds-primary-soft);
+  --info-border: var(--ds-primary-border);
+  --danger: var(--ds-danger);
+  --radius-card: var(--ds-radius-card);
+  --radius-control: var(--ds-radius-control);
+  --font: var(--ds-font-family);
 }
 
 /* ===== Base ===== */
@@ -222,7 +222,7 @@ textarea {
   background: var(--primary);
 }
 .btn--primary:hover {
-  background: #095c9b;
+  background-color: var(--ds-primary-hover);
 }
 .btn--outline {
   color: var(--primary);

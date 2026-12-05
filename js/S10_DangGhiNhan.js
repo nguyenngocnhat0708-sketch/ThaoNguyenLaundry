@@ -76,30 +76,61 @@
     var type = form.elements.type.value.trim();
     var color = form.elements.color.value.trim();
     var serviceName = service.options[service.selectedIndex].text;
-    var number = String(list.children.length + 1);
-    while (number.length < 4) number = "0" + number;
+    if (!price) {
+      if (window.LaundryDemo) {
+        window.LaundryDemo.notify("Dịch vụ chưa có đơn giá. Vui lòng chọn dịch vụ khác.");
+      }
+      return;
+    }
+    var garment = {
+      id: window.LaundryDemo
+        ? window.LaundryDemo.nextGarmentId()
+        : "SP-" + String(list.children.length + 1).padStart(4, "0"),
+      type: type,
+      color: color,
+      service: serviceName,
+      price: price,
+      note: form.elements.note.value.trim(),
+      condition: null,
+    };
+    if (
+      window.LaundryDemo &&
+      !window.LaundryDemo.addGarment(garment)
+    ) {
+      return;
+    }
 
+    var orderId = new URLSearchParams(window.location.search).get("order") || "DH-2611-0042";
     var li = document.createElement("li");
-    li.innerHTML =
-      '<a class="item" href="S09_GhiNhanTinhTrang.html" data-price="' +
-      price +
-      '">' +
-      '<span class="item__icon">' +
-      SHIRT_ICON +
-      "</span>" +
-      '<span class="item__body">' +
-      '<span class="item__code">SP-' +
-      number +
-      "</span>" +
-      '<span class="item__sub">' +
-      escapeHtml(type + " · " + color + " · " + serviceName) +
-      "</span>" +
-      '<span class="tag tag--idle">Chưa ghi nhận</span>' +
-      "</span>" +
-      '<span class="item__price">' +
-      formatPrice(service.value) +
-      "</span>" +
-      "</a>";
+    var anchor = document.createElement("a");
+    anchor.className = "item";
+    anchor.href = "S09_GhiNhanTinhTrang.html?order=" +
+      encodeURIComponent(orderId) + "&item=" + encodeURIComponent(garment.id);
+    anchor.dataset.price = String(price);
+    var icon = document.createElement("span");
+    icon.className = "item__icon";
+    icon.innerHTML = SHIRT_ICON;
+    var body = document.createElement("span");
+    body.className = "item__body";
+    var code = document.createElement("span");
+    code.className = "item__code";
+    code.textContent = garment.id;
+    var description = document.createElement("span");
+    description.className = "item__sub";
+    description.textContent = type + " · " + color + " · " + serviceName;
+    var tag = document.createElement("span");
+    tag.className = "tag tag--idle";
+    tag.textContent = "Chưa ghi nhận";
+    var itemPrice = document.createElement("span");
+    itemPrice.className = "item__price";
+    itemPrice.textContent = formatPrice(service.value);
+    body.appendChild(code);
+    body.appendChild(description);
+    body.appendChild(tag);
+    anchor.appendChild(icon);
+    anchor.appendChild(body);
+    anchor.appendChild(itemPrice);
+    li.appendChild(anchor);
     list.appendChild(li);
     refreshSummary();
     dialog.close();

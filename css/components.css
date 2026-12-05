@@ -1,0 +1,43 @@
+.card {
+  padding: var(--ds-space-4);
+  border-color: var(--ds-border);
+  border-radius: var(--ds-radius-card);
+}
+
+.btn,
+.btn-primary,
+.btn-outline,
+.btn-secondary,
+.btn-submit-primary,
+.btn-solid-primary,
+.btn-outline-primary,
+.btn-text {
+  font-family: inherit;
+  border-radius: var(--ds-radius-control);
+  min-height: 48px;
+}
+
+.btn--sm {
+  min-height: 40px;
+}
+
+.btn--primary,
+.btn-primary,
+.btn-solid-primary,
+.btn-submit-primary {
+  background-color: var(--ds-primary);
+}
+
+.btn--primary:hover,
+.btn-primary:hover,
+.btn-solid-primary:hover,
+.btn-submit-primary:hover {
+  background-color: var(--ds-primary-hover);
+}
+
+.badge,
+.status-badge,
+.role-badge,
+.status-pill {
+  border-radius: var(--ds-radius-pill);
+}

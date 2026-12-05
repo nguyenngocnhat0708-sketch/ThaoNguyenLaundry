@@ -54,12 +54,61 @@
   // Lưu: Bất thường bắt buộc có ít nhất 1 ảnh, rồi chuyển sang S10
   form.addEventListener("submit", function (event) {
     event.preventDefault();
+    var status = radioAbnormal.checked ? "Bất thường" : "Bình thường";
+    var abnormalDescription = document.getElementById("abnormal-desc");
+    var riskDescription = document.getElementById("risk-desc");
+    var photos = window.LaundryPhotos ? window.LaundryPhotos.getData() : [];
+    if (photos === null) {
+      photoRequired.hidden = false;
+      photoRequired.textContent = "Ảnh đang được xử lý. Vui lòng đợi rồi lưu lại.";
+      return;
+    }
     if (
       isAbnormal() &&
-      document.querySelectorAll("#photo-list li").length === 0
+      (!document.getElementById("abnormal-type").value ||
+        !abnormalDescription.value.trim() ||
+        photos.length === 0)
     ) {
       photoRequired.hidden = false;
+      photoRequired.textContent =
+        "Món bất thường cần loại bất thường, mô tả chi tiết và ít nhất một ảnh.";
       photoRequired.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    if (risk.checked && !riskDescription.value.trim()) {
+      riskDescription.focus();
+      riskDescription.setCustomValidity("Vui lòng nhập mô tả rủi ro.");
+      riskDescription.reportValidity();
+      riskDescription.addEventListener("input", function clearRiskError() {
+        riskDescription.setCustomValidity("");
+        riskDescription.removeEventListener("input", clearRiskError);
+      });
+      return;
+    }
+    var orderId = new URLSearchParams(window.location.search).get("order");
+    var itemId = new URLSearchParams(window.location.search).get("item");
+    if (window.LaundryDemo && orderId && itemId) {
+      var saved = window.LaundryDemo.saveCondition({
+        orderId: orderId,
+        itemId: itemId,
+        status: status,
+        abnormalType: isAbnormal()
+          ? document.getElementById("abnormal-type").value
+          : "",
+        description: isAbnormal() ? abnormalDescription.value.trim() : "",
+        position: document.getElementById("abnormal-pos").value.trim(),
+        risk: risk.checked,
+        riskDescription: risk.checked ? riskDescription.value.trim() : "",
+        note: note.value.trim(),
+        photos: photos,
+        updatedAt: new Date().toISOString(),
+      });
+      if (!saved) return;
+      go(
+        form.dataset.saveHref +
+          "?order=" +
+          encodeURIComponent(orderId)
+      );
       return;
     }
     go(form.dataset.saveHref);

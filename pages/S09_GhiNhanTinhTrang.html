@@ -4,14 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Ghi nhận tình trạng</title>
-    <link rel="stylesheet" href="../css/S09_GhiNhanTinhTrang.css" />
+    <link rel="stylesheet" href="../css/design-system.css">
+    <link rel="stylesheet" href="../css/S09_GhiNhanTinhTrang.css">
+    <link rel="stylesheet" href="../css/components.css">
   </head>
   <body>
     <div class="screen">
       <header class="app-header">
         <a
           class="app-header__back"
-          href="S10_DangGhiNhan.html"
+          href="#back"
           aria-label="Quay lại"
         >
           <svg
@@ -89,6 +91,7 @@
                 >
                 <div class="select">
                   <select id="abnormal-type" name="abnormal_type">
+                    <option value="">Chọn loại bất thường</option>
                     <option>Rách</option>
                     <option>Lem màu</option>
                     <option>Phai màu/Ố vàng</option>
@@ -186,7 +189,7 @@
             </h2>
             <p class="photos__count">
               Ảnh minh chứng<span id="photo-star" hidden> *</span> ·
-              <span id="photo-count">0</span>/5
+              <span id="photo-count">0</span>/3
             </p>
             <div id="photo-required-wrap" hidden>
               <p class="photos__error" id="photo-required" role="alert">
@@ -217,7 +220,7 @@
             />
             <p class="photos__error" id="photo-msg" role="alert" hidden></p>
             <ul class="photos__list" id="photo-list"></ul>
-            <p class="photos__hint">JPG/PNG · Tối đa 5 MB/ảnh · 5 ảnh/món</p>
+            <p class="photos__hint">JPG/PNG · Tối đa 300 KB/ảnh · 3 ảnh/món để lưu cục bộ</p>
             <p class="photos__hint" id="photo-normal-hint">
               Bình thường không bắt buộc ảnh hoặc ghi chú.
             </p>
@@ -259,6 +262,7 @@
       </div>
     </dialog>
 
+    <script src="../js/app.js"></script>
     <script src="../js/S09_GhiNhanTinhTrang.js"></script>
     <script src="../js/photos.js"></script>
   </body>

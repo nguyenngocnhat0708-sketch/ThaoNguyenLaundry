@@ -1,15 +1,15 @@
 /* Reset & Biến giao diện theo Figma */
 :root {
-  --primary-color: #0b7db8;
-  --primary-dark: #08689b;
-  --icon-bg: #eaf5fc;
-  --bg-page: #f5f7f9;
-  --bg-surface: #ffffff;
-  --text-heading: #0f172a;
-  --text-muted: #64748b;
-  --border-subtle: #e8eef3;
+  --primary-color: var(--ds-primary);
+  --primary-dark: var(--ds-primary-hover);
+  --icon-bg: var(--ds-primary-soft);
+  --bg-page: var(--ds-page);
+  --bg-surface: var(--ds-surface);
+  --text-heading: var(--ds-text);
+  --text-muted: var(--ds-text-muted);
+  --border-subtle: var(--ds-border);
   --radius-header: 28px;
-  --radius-card: 20px;
+  --radius-card: var(--ds-radius-card);
   --radius-icon: 14px;
 }
 
@@ -22,7 +22,7 @@
 }
 
 body {
-  font-family: 'sans-serif', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--ds-font-family);
   background-color: var(--bg-page);
   color: var(--text-heading);
   line-height: 1.45;

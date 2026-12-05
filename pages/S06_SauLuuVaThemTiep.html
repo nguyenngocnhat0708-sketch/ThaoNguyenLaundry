@@ -4,7 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>S06 · Thêm đồ thừa</title>
+  <link rel="stylesheet" href="../css/design-system.css">
   <link rel="stylesheet" href="../css/S06_SauLuuVaThemTiep.css">
+  <link rel="stylesheet" href="../css/components.css">
 </head>
 <body>
 <main class="screen">
@@ -52,10 +54,12 @@
     <section class="card">
       <h2 class="card__title">Ảnh minh chứng * · 0/5</h2>
       <div class="upload__buttons">
-        <button class="btn btn--sm" type="button">Chụp ảnh</button>
-        <button class="btn btn--sm" type="button">Chọn ảnh</button>
+        <button class="btn btn--sm" type="button" id="leftover-camera">Chụp ảnh</button>
+        <button class="btn btn--sm" type="button" id="leftover-gallery">Chọn ảnh</button>
       </div>
-      <p class="field__hint">Ít nhất 1 ảnh. JPG/PNG · Tối đa 5 MB/ảnh · 5 ảnh/đồ.</p>
+      <input type="file" id="leftover-photo-input" accept="image/jpeg,image/png" multiple hidden>
+      <div id="leftover-photo-preview" class="photos__list"></div>
+      <p class="field__hint" id="leftover-photo-count">0/3 ảnh · JPG/PNG · tối đa 300 KB/ảnh · tổng tối đa 2 MB</p>
     </section>
   </div>
 
@@ -65,5 +69,6 @@
     <button class="btn" type="button">Hủy</button>
   </footer>
 </main>
+  <script src="../js/app.js"></script>
 </body>
 </html>

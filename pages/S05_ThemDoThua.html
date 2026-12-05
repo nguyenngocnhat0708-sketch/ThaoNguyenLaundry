@@ -4,10 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Thêm đồ thừa - Hệ thống quản lý</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/design-system.css">
   <link rel="stylesheet" href="../css/S05_ThemDoThua.css">
+  <link rel="stylesheet" href="../css/components.css">
 </head>
 <body>
   <div class="page-shell">
@@ -76,23 +75,19 @@
           <!-- Preview ảnh đã chụp/chọn -->
           <div class="preview-box">
             <div class="preview-image-wrapper">
-              <!-- Placeholder ảnh được tinh chỉnh khớp thiết kế -->
-              <img 
-                src="#' width='380' height='200' viewBox='0 0 380 200' style='background:%23e5e7eb;'><rect width='100%25' height='100%25' fill='%231f2937' opacity='0.08'/><path d='M110 50 L140 25 L160 35 L160 20 L220 20 L220 35 L240 25 L270 50 L275 80 L260 85 L260 170 L120 170 L120 85 L105 80 Z' fill='%231e293b'/></svg>" 
-                alt="Xem trước ảnh áo thun đen thu thập được" 
-                class="preview-img"
-              >
+              <p class="upload-help-text" id="leftover-photo-empty">Chưa chọn ảnh.</p>
             </div>
             <button type="button" class="btn-delete-img">Xóa</button>
           </div>
 
           <!-- Các nút hành động thao tác ảnh -->
           <div class="upload-actions">
-            <button type="button" class="btn-secondary">Chụp ảnh</button>
-            <button type="button" class="btn-secondary">Chọn ảnh</button>
+            <button type="button" class="btn-secondary" id="leftover-camera">Chụp ảnh</button>
+            <button type="button" class="btn-secondary" id="leftover-gallery">Chọn ảnh</button>
           </div>
 
-          <p class="upload-help-text">JPG/PNG, Tối đa 5 MB/ảnh</p>
+          <input type="file" id="leftover-photo-input" accept="image/jpeg,image/png" multiple hidden>
+          <p class="upload-help-text">JPG/PNG · Tối đa 300 KB/ảnh · 3 ảnh/món để lưu cục bộ</p>
         </section>
 
         <!-- NHÓM NÚT HÀNH ĐỘNG CỐ ĐỊNH Ở DƯỚI -->
@@ -105,5 +100,6 @@
       </form>
     </main>
   </div>
+  <script src="../js/app.js"></script>
 </body>
 </html>

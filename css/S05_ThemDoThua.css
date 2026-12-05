@@ -1,20 +1,20 @@
 /* Khởi tạo biến màu và Typography */
 :root {
-  --primary-color: #0d83c6;
-  --primary-hover: #0b6ea6;
-  --primary-soft: #eaf5fc;
-  --danger-color: #ef4444;
-  --danger-hover: #dc2626;
-  --bg-page: #f5f7f9;
-  --bg-surface: #ffffff;
-  --text-heading: #0f172a;
-  --text-body: #1e293b;
-  --text-muted: #64748b;
-  --text-placeholder: #94a3b8;
-  --border-input: #cbd5e1;
-  --border-card: #e5ecf2;
-  --radius-input: 12px;
-  --radius-card: 20px;
+  --primary-color: var(--ds-primary);
+  --primary-hover: var(--ds-primary-hover);
+  --primary-soft: var(--ds-primary-soft);
+  --danger-color: var(--ds-danger);
+  --danger-hover: var(--ds-danger-hover);
+  --bg-page: var(--ds-page);
+  --bg-surface: var(--ds-surface);
+  --text-heading: var(--ds-text);
+  --text-body: var(--ds-text);
+  --text-muted: var(--ds-text-muted);
+  --text-placeholder: var(--ds-text-placeholder);
+  --border-input: var(--ds-border-control);
+  --border-card: var(--ds-border);
+  --radius-input: var(--ds-radius-control);
+  --radius-card: var(--ds-radius-card);
 }
 
 *,
@@ -26,7 +26,7 @@
 }
 
 body {
-  font-family: 'sans-serif', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--ds-font-family);
   background-color: var(--bg-page);
   color: var(--text-body);
   line-height: 1.45;

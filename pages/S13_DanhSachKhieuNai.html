@@ -5,13 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Danh sách khiếu nại</title>
 
-  <link rel="stylesheet" href="styles13.css">
+  <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/S13_DanhSachKhieuNai.css">
+  <link rel="stylesheet" href="../css/components.css">
 </head>
 <body>
 
   <header class="app-header">
     <div class="app-header__inner">
-      <a class="app-header__back" href="#" aria-label="Quay lại">
+      <a class="app-header__back" href="S03_TrangChu.html" aria-label="Quay lại trang chủ">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path d="M15 6L9 12L15 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
@@ -34,7 +36,7 @@
             <option value="verify">Chờ xác minh</option>
             <option value="pending">Chờ xử lý</option>
             <option value="done">Đã xử lý</option>
-            <option value="rejected">Không xử lý</option>
+            <option value="rejected">Không hợp lệ</option>
           </select>
         </div>
         <button class="btn btn--primary" type="submit">Lọc</button>
@@ -69,7 +71,7 @@
                 <dd class="info-list__value">Hư hỏng</dd>
               </div>
             </dl>
-            <a class="btn btn--outline" href="S14. Chờ xử lý.html">Xác minh</a>
+            <a class="btn btn--outline" href="S14_XacMinhKhieuNai.html">Xác minh</a>
           </div>
         </article>
       </li>
@@ -99,7 +101,7 @@
                 <dd class="info-list__value">Thất lạc/Nhầm đồ</dd>
               </div>
             </dl>
-            <a class="btn btn--outline" href="S14. Chờ xử lý.html">Xác minh</a>
+            <a class="btn btn--outline" href="S14_XacMinhKhieuNai.html">Xác minh</a>
           </div>
         </article>
       </li>
@@ -107,5 +109,6 @@
     </ul>
   </main>
 
+  <script src="../js/app.js"></script>
 </body>
 </html>

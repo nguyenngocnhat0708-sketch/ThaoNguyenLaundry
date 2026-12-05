@@ -1,27 +1,27 @@
 ﻿/* ===== common.css: token, reset, layout, thành phần dùng chung ===== */
 :root {
-  --color-primary: #0b7dbd;
-  --color-primary-dark: #086aa3;
-  --color-primary-soft: #e4f1fa;
-  --color-bg: #f2f6f9;
-  --color-surface: #ffffff;
-  --color-border: #dfe6ec;
-  --color-text: #14213a;
-  --color-text-muted: #5f6e80;
-  --color-text-placeholder: #9aa6b4;
-  --color-required: #d92d20;
+  --color-primary: var(--ds-primary);
+  --color-primary-dark: var(--ds-primary-hover);
+  --color-primary-soft: var(--ds-primary-soft);
+  --color-bg: var(--ds-page);
+  --color-surface: var(--ds-surface);
+  --color-border: var(--ds-border);
+  --color-text: var(--ds-text);
+  --color-text-muted: var(--ds-text-muted);
+  --color-text-placeholder: var(--ds-text-placeholder);
+  --color-required: var(--ds-danger);
 
-  --status-neutral-bg: #e9edf2;
-  --status-neutral-text: #2b3748;
-  --status-warning-bg: #fff1dc;
-  --status-warning-text: #b54708;
-  --status-success-bg: #def5e5;
-  --status-success-text: #146c43;
+  --status-neutral-bg: var(--ds-status-neutral-bg);
+  --status-neutral-text: var(--ds-status-neutral-text);
+  --status-warning-bg: var(--ds-status-warning-bg);
+  --status-warning-text: var(--ds-status-warning-text);
+  --status-success-bg: var(--ds-status-success-bg);
+  --status-success-text: var(--ds-status-success-text);
 
-  --radius-card: 16px;
-  --radius-control: 12px;
+  --radius-card: var(--ds-radius-card);
+  --radius-control: var(--ds-radius-control);
   --radius-pill: 999px;
-  --font-base: sans-serif;
+  --font-base: var(--ds-font-family);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -129,7 +129,9 @@ button { cursor: pointer; }
   background: var(--color-surface); color: var(--color-primary);
 }
 .btn--primary { background: var(--color-primary); color: #fff; }
-.btn--primary:hover { background: var(--color-primary-dark); }
+.btn--primary:hover {
+  background-color: var(--ds-primary-hover);
+}
 .btn--sm { height: 40px; }
 
 .action-bar {
