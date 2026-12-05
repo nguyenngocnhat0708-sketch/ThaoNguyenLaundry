@@ -1,0 +1,48 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S08 · Chưa ghi nhận</title>
+  <link rel="stylesheet" href="../css/S08_ChuaGhiNhan.css">x
+</head>
+<body>
+<main class="screen">
+  <header class="app-bar">
+    <button class="app-bar__back" type="button" aria-label="Quay lại"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <h1 class="app-bar__title">Chi tiết tình trạng</h1>
+  </header>
+
+  <div class="screen__body">
+    <section class="card card--order">
+      <h2 class="card__title">DH-2611-0051</h2>
+      <span class="badge">Đang ghi nhận</span>
+      <dl class="info-list">
+        <div class="info-row"><dt>Khách hàng</dt><dd>Lê Thu Hà · KH0025</dd></div>
+        <div class="info-row"><dt>Số điện thoại</dt><dd>0912 345 678</dd></div>
+        <div class="info-row"><dt>Tiếp nhận / hẹn</dt><dd>06/11/2026 → 10/11/2026</dd></div>
+      </dl>
+    </section>
+
+    <section class="card card--item">
+      <h2 class="card__title">QA-0210 · Áo khoác</h2>
+      <dl class="info-list">
+        <div class="info-row"><dt>Màu sắc</dt><dd>Xanh navy</dd></div>
+        <div class="info-row"><dt>Trạng thái món</dt><dd>Đang ghi nhận</dd></div>
+      </dl>
+      <span class="badge">Chưa ghi nhận</span>
+    </section>
+
+    <div class="empty-state">
+      <div class="empty-state__icon"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <h2 class="empty-state__title">Món quần áo chưa có ghi nhận tình trạng ban đầu</h2>
+      <p class="empty-state__text">Ghi nhận tình trạng của món trước khi gửi khách xác nhận.</p>
+    </div>
+  </div>
+
+  <footer class="action-bar">
+    <button class="btn btn--primary" type="button">Ghi nhận tình trạng</button>
+  </footer>
+</main>
+</body>
+</html>
