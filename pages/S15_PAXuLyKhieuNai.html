@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi tiết khiếu nại - Hệ thống quản lý vận hành</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/S15_PAXuLyKhieuNai.css">
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Top bar -->
+    <header class="top-bar">
+      <div class="top-bar__inner">
+        <a href="#back" class="back-btn" aria-label="Quay lại danh sách khiếu nại">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </a>
+        <h1 class="top-bar__title">Chi tiết khiếu nại</h1>
+      </div>
+    </header>
+
+    <!-- Nội dung chính -->
+    <main class="page-main">
+      <div class="context-bar">
+        <span class="context-role">Chủ cửa hàng</span>
+      </div>
+
+      <div class="detail-layout">
+        <!-- Cột trái / Phần trên: Thông tin & Nội dung khiếu nại -->
+        <div class="detail-column">
+          <!-- Card 1: Thông tin khiếu nại -->
+          <section class="card summary-card" aria-labelledby="complaint-code">
+            <div class="summary-card__top">
+              <h2 id="complaint-code" class="complaint-code">KN-2611-0018</h2>
+              <span class="status-badge status-badge--pending">
+                <span class="status-badge__dot" aria-hidden="true"></span>
+                <span>Chờ xử lý</span>
+              </span>
+            </div>
+
+            <dl class="meta-list">
+              <div class="meta-row">
+                <dt class="meta-label">Mã đơn</dt>
+                <dd class="meta-value meta-value--link">DH-2611-0064</dd>
+              </div>
+              <div class="meta-row">
+                <dt class="meta-label">Khách hàng</dt>
+                <dd class="meta-value">Nguyễn Quang Khải</dd>
+              </div>
+              <div class="meta-row">
+                <dt class="meta-label">Món</dt>
+                <dd class="meta-value">Áo khoác kaki be</dd>
+              </div>
+              <div class="meta-row">
+                <dt class="meta-label">Loại khiếu nại</dt>
+                <dd class="meta-value">Hư hỏng</dd>
+              </div>
+              <div class="meta-row">
+                <dt class="meta-label">Ngày tạo</dt>
+                <dd class="meta-value">14/11/2026 · 10:25</dd>
+              </div>
+              <div class="meta-row">
+                <dt class="meta-label">Người tạo</dt>
+                <dd class="meta-value">NV Lê Thu Hà</dd>
+              </div>
+            </dl>
+          </section>
+
+          <!-- Card 2: Nội dung khiếu nại -->
+          <section class="card content-card" aria-labelledby="content-heading">
+            <h2 id="content-heading" class="card-title">Nội dung khiếu nại</h2>
+
+            <div class="reflection-block">
+              <h3 class="sub-heading">Mô tả phản ánh</h3>
+              <p class="reflection-text">Khách phản ánh áo khoác kaki bị sờn vải nhẹ ở cổ tay sau khi giặt.</p>
+            </div>
+
+            <dl class="meta-list meta-list--compact">
+              <div class="meta-row">
+                <dt class="meta-label">Kết quả sơ bộ</dt>
+                <dd class="meta-value">Không khớp</dd>
+              </div>
+              <div class="meta-row">
+                <dt class="meta-label">Ghi chú</dt>
+                <dd class="meta-value">Bề mặt vải khi nhận đồng đều, chưa ghi nhận vết sờn trước giặt.</dd>
+              </div>
+            </dl>
+
+            <button type="button" class="btn-outline-primary">Xem tình trạng ban đầu</button>
+          </section>
+        </div>
+
+        <!-- Cột phải / Phần dưới: Form xử lý khiếu nại -->
+        <div class="detail-column">
+          <section class="card resolution-card" aria-labelledby="resolution-heading">
+            <h2 id="resolution-heading" class="card-title">Xử lý khiếu nại</h2>
+
+            <form class="resolution-form" action="#" method="POST">
+              <div class="form-group">
+                <label for="resolution-method" class="form-label">
+                  Hình thức xử lý <span class="required-mark" aria-hidden="true">*</span>
+                </label>
+                <div class="select-wrapper">
+                  <select id="resolution-method" name="resolution_method" class="form-select" required>
+                    <option value="free_rewash" selected>Giặt lại miễn phí</option>
+                    <option value="compensation">Bồi thường tiền</option>
+                    <option value="refund">Hoàn tiền</option>
+                    <option value="discount">Giảm giá cho đơn hàng</option>
+                    <option value="other">Khác</option>
+                  </select>
+                  <svg class="select-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="resolution-cost" class="form-label">
+                  Chi phí (đ) <span class="required-mark" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="resolution-cost"
+                  name="resolution_cost"
+                  class="form-input"
+                  placeholder="0"
+                  inputmode="numeric"
+                  required
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="resolution-note" class="form-label">Ghi chú xử lý</label>
+                <textarea
+                  id="resolution-note"
+                  name="resolution_note"
+                  class="form-textarea"
+                  placeholder="Nhập ghi chú kết quả xử lý hoặc trao đổi với khách..."
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn-solid-primary">Xác nhận</button>
+            </form>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
