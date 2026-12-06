@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tạo khiếu nại - Hệ thống quản lý vận hành</title>
+  <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/KhieuNai3(NhanVien).css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Top bar -->
+    <header class="top-bar">
+      <div class="top-bar__inner">
+        <a href="KhieuNai2(NhanVien).html" class="back-btn" id="back-to-items" aria-label="Quay lại chọn món">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </a>
+        <h1 class="top-bar__title">Tạo khiếu nại</h1>
+      </div>
+    </header>
+
+    <!-- Nội dung chính -->
+    <main class="page-main">
+      <form id="create-complaint-form" class="complaint-form" action="#" method="POST">
+        <div class="complaint-grid">
+          <!-- Card 1: Đơn hàng và món bị phản ánh -->
+          <section class="form-card" aria-labelledby="section-order-title">
+            <h2 id="section-order-title" class="form-card__title">Đơn hàng và món bị phản ánh</h2>
+
+            <div class="form-group">
+              <label for="order-code" class="form-label">
+                Mã đơn <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="text"
+                id="order-code"
+                name="order_code"
+                class="form-input"
+                value=""
+                readonly
+                required
+              >
+            </div>
+
+            <div class="customer-summary-box">
+              <strong class="customer-summary-box__name">Khách hàng</strong>
+              <span class="customer-summary-box__meta">Đang tải thông tin đơn hàng...</span>
+            </div>
+
+            <div class="form-group">
+              <p class="form-label">Các món bị phản ánh <span class="required-mark" aria-hidden="true">*</span></p>
+              <ul class="order-items-list selected-report-items" id="reported-items" aria-live="polite">
+                <li class="order-item-row">Đang tải món đã chọn...</li>
+              </ul>
+            </div>
+
+            <div class="order-items-preview">
+              <h3 class="order-items-preview__title">Danh sách món trong đơn</h3>
+              <ul class="order-items-list">
+                <li class="order-item-row" id="all-order-items">Đang tải món trong đơn...</li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- Cột phải trên desktop: Thông tin phản ánh & Kết quả đối chiếu sơ bộ -->
+          <div class="right-column">
+            <!-- Card 2: Thông tin phản ánh -->
+            <section class="form-card" aria-labelledby="section-reflection-title">
+              <h2 id="section-reflection-title" class="form-card__title">Thông tin phản ánh</h2>
+
+              <fieldset class="form-group">
+                <legend class="form-label">
+                  Loại khiếu nại <span class="required-mark" aria-hidden="true">*</span>
+                </legend>
+                <div class="radio-group">
+                  <label class="radio-option">
+                    <input type="radio" name="complaint_type" value="damage" checked required>
+                    <span class="radio-indicator" aria-hidden="true"></span>
+                    <span class="radio-option__label">Hư hỏng</span>
+                  </label>
+
+                  <label class="radio-option">
+                    <input type="radio" name="complaint_type" value="missing_mixup" required>
+                    <span class="radio-indicator" aria-hidden="true"></span>
+                    <span class="radio-option__label">Thất lạc/nhầm đồ</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="form-group">
+                <label for="reflection-desc" class="form-label">
+                  Mô tả phản ánh <span class="required-mark" aria-hidden="true">*</span>
+                </label>
+                <textarea
+                  id="reflection-desc"
+                  name="reflection_desc"
+                  class="form-textarea"
+                  placeholder="Nhập mô tả chi tiết phản ánh của khách hàng..."
+                  required
+                ></textarea>
+              </div>
+            </section>
+
+            <!-- Card 3: Kết quả đối chiếu sơ bộ -->
+            <section class="form-card" id="preliminary-check-card" aria-labelledby="section-check-title">
+              <h2 id="section-check-title" class="form-card__title">Kết quả đối chiếu sơ bộ</h2>
+
+              <fieldset class="form-group">
+                <legend class="form-label">
+                  Kết quả đối chiếu sơ bộ <span class="required-mark" aria-hidden="true">*</span>
+                </legend>
+                <div class="radio-group">
+                  <label class="radio-option">
+                    <input type="radio" name="check_result" value="matched" required>
+                    <span class="radio-indicator" aria-hidden="true"></span>
+                    <span class="radio-option__label">Khớp</span>
+                  </label>
+
+                  <label class="radio-option">
+                    <input type="radio" name="check_result" value="not_matched" checked required>
+                    <span class="radio-indicator" aria-hidden="true"></span>
+                    <span class="radio-option__label">Không khớp</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="form-group">
+                <label for="check-note" class="form-label">Ghi chú</label>
+                <textarea
+                  id="check-note"
+                  name="check_note"
+                  class="form-textarea"
+                  placeholder="Nhập ghi chú đối chiếu..."
+                ></textarea>
+              </div>
+            </section>
+          </div>
+        </div>
+      </form>
+    </main>
+
+    <!-- Thanh nút hành động cố định dưới cùng -->
+    <footer class="bottom-cta">
+      <div class="bottom-cta__inner">
+        <button type="submit" form="create-complaint-form" class="btn-primary-submit">
+          Gửi Chủ cửa hàng
+        </button>
+        <button type="button" class="btn-cancel-link" id="cancel-complaint">Hủy</button>
+      </div>
+    </footer>
+  </div>
+  <script src="../js/app.js"></script>
+  <script src="../js/staff-complaints.js"></script>
+</body>
+</html>

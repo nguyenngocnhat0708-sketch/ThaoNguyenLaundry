@@ -69,7 +69,7 @@
               <dl class="info-list info-list--wide">
                 <div class="info-list__row">
                   <dt class="info-list__label">Ngày tiếp nhận</dt>
-                  <dd class="info-list__value"><time datetime="2026-11-09">09/11/2026 (hôm nay)</time></dd>
+                  <dd class="info-list__value"><time id="created-date" datetime=""></time></dd>
                 </div>
               </dl>
 
@@ -89,40 +89,16 @@
         <!-- Right column: garments -->
         <section class="card garments" aria-labelledby="garments-title">
           <div class="garments__head">
-            <h2 class="card__title card__title--md" id="garments-title">Quần áo của đơn (3)</h2>
-            <a class="link-button" href="#">+ Thêm quần áo</a>
+            <h2 class="card__title card__title--md" id="garments-title">Quần áo của đơn (0)</h2>
+            <button class="link-button" type="button" id="open-add-garment">+ Thêm quần áo</button>
           </div>
 
-          <ul class="garment-list">
-            <li class="garment">
-              <span class="icon-tile icon-tile--sm" aria-hidden="true"><svg><use href="#icon-shirt"/></svg></span>
-              <div>
-                <p class="garment__name">Áo khoác · Xám</p>
-                <p class="garment__service">Giặt hấp</p>
-              </div>
-              <p class="garment__price">50.000 ₫</p>
-            </li>
-            <li class="garment">
-              <span class="icon-tile icon-tile--sm" aria-hidden="true"><svg><use href="#icon-shirt"/></svg></span>
-              <div>
-                <p class="garment__name">Quần kaki · Nâu</p>
-                <p class="garment__service">Giặt khô</p>
-              </div>
-              <p class="garment__price">65.000 ₫</p>
-            </li>
-            <li class="garment">
-              <span class="icon-tile icon-tile--sm" aria-hidden="true"><svg><use href="#icon-shirt"/></svg></span>
-              <div>
-                <p class="garment__name">Đầm len · Kem</p>
-                <p class="garment__service">Giặt tay + sấy</p>
-              </div>
-              <p class="garment__price">45.000 ₫</p>
-            </li>
-          </ul>
+          <ul class="garment-list" id="new-order-garments"></ul>
+          <p class="garment-empty" id="new-order-garments-empty">Chưa có quần áo trong đơn.</p>
 
           <div class="order-total">
             <span class="order-total__label">Tổng tiền</span>
-            <strong class="order-total__amount">160.000 ₫</strong>
+            <strong class="order-total__amount" id="new-order-total">0 ₫</strong>
           </div>
         </section>
 
@@ -137,6 +113,57 @@
     </div>
   </footer>
 
-  <script src="../js/app.js"></script>
+  <dialog class="garment-dialog" id="garment-dialog" aria-labelledby="garment-dialog-title">
+    <form class="garment-dialog__body" id="garment-form">
+      <div class="garment-dialog__head">
+        <h2 class="garment-dialog__title" id="garment-dialog-title">Thêm quần áo</h2>
+        <button type="button" class="garment-dialog__close" id="close-garment-dialog" aria-label="Đóng">×</button>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="garment-type">Loại quần áo *</label>
+        <input class="field__input" id="garment-type" name="type" type="text" placeholder="Ví dụ: Áo sơ mi" required>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="garment-color">Màu sắc *</label>
+        <input class="field__input" id="garment-color" name="color" type="text" placeholder="Ví dụ: Trắng" required>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="garment-service">Dịch vụ *</label>
+        <select class="field__input" id="garment-service" name="service" required>
+          <option value="12000|Giặt quần áo dân sinh">Giặt quần áo dân sinh</option>
+          <option value="50000|Giặt áo vest, áo dạ hội">Giặt áo vest, áo dạ hội</option>
+          <option value="17000|Giặt chăn mền, ga, rèm">Giặt chăn mền, ga, rèm</option>
+          <option value="10000|Ủi">Ủi</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="garment-price">Đơn giá (đ) *</label>
+        <input class="field__input" id="garment-price" name="price" type="number" min="0" step="1000" value="12000" required>
+      </div>
+
+      <div class="garment-dialog__actions">
+        <button class="btn btn--primary" type="submit">Thêm</button>
+        <button class="btn btn--outline" type="button" id="cancel-garment-dialog">Hủy</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    (function () {
+      var createdDate = document.getElementById("created-date");
+      if (!createdDate) return;
+      var today = new Date();
+      var year = today.getFullYear();
+      var month = String(today.getMonth() + 1).padStart(2, "0");
+      var day = String(today.getDate()).padStart(2, "0");
+      createdDate.dateTime = year + "-" + month + "-" + day;
+      createdDate.textContent = today.toLocaleDateString("vi-VN");
+    })();
+  </script>
+  <script src="../js/app.js?v=20261207"></script>
 </body>
 </html>

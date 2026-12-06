@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi tiết tình trạng ban đầu</title>
+  <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/TraCuuTinhTrang_2.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body class="condition-lookup-body">
+  <main class="screen condition-lookup">
+    <header class="app-bar">
+      <a href="#back" class="app-bar__back" aria-label="Quay lại danh sách tình trạng">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </a>
+      <h1 class="app-bar__title">Chi tiết tình trạng ban đầu</h1>
+    </header>
+
+    <div class="screen__body condition-detail-page">
+      <div class="detail-grid" id="condition-detail" hidden>
+        <div class="detail-col">
+          <section class="card detail-card" aria-labelledby="order-heading">
+            <h2 id="order-heading" class="card-title--lg" data-condition="order-code"></h2>
+            <div class="badge-row">
+              <span class="status-badge status-badge--slate" data-condition="order-status-badge">
+                <span class="status-badge__dot" aria-hidden="true"></span>
+                <span data-condition="order-status"></span>
+              </span>
+            </div>
+            <dl class="kv-list">
+              <div class="kv-row">
+                <dt class="kv-label">Khách hàng</dt>
+                <dd class="kv-value" data-condition="customer"></dd>
+              </div>
+              <div class="kv-row">
+                <dt class="kv-label">Số điện thoại</dt>
+                <dd class="kv-value" data-condition="phone"></dd>
+              </div>
+              <div class="kv-row">
+                <dt class="kv-label">Tiếp nhận / hẹn</dt>
+                <dd class="kv-value" data-condition="dates"></dd>
+              </div>
+            </dl>
+          </section>
+
+          <section class="card detail-card" aria-labelledby="item-heading">
+            <h2 id="item-heading" class="card-title--md" data-condition="item-title"></h2>
+            <dl class="kv-list">
+              <div class="kv-row">
+                <dt class="kv-label">Màu sắc</dt>
+                <dd class="kv-value" data-condition="item-color"></dd>
+              </div>
+              <div class="kv-row">
+                <dt class="kv-label">Trạng thái ghi nhận</dt>
+                <dd class="kv-value" data-condition="condition-status"></dd>
+              </div>
+            </dl>
+          </section>
+
+          <section class="card detail-card" aria-labelledby="content-heading">
+            <h2 id="content-heading" class="card-title--md">Nội dung ghi nhận</h2>
+            <dl class="kv-list">
+              <div class="kv-row" data-condition-row="abnormal-type">
+                <dt class="kv-label">Loại bất thường</dt>
+                <dd class="kv-value" data-condition="abnormal-type"></dd>
+              </div>
+            </dl>
+            <div class="sub-block" data-condition-row="description">
+              <h3 class="sub-heading">Mô tả chi tiết</h3>
+              <p class="body-text" data-condition="description"></p>
+            </div>
+            <dl class="kv-list sub-block">
+              <div class="kv-row" data-condition-row="position">
+                <dt class="kv-label">Vị trí</dt>
+                <dd class="kv-value" data-condition="position"></dd>
+              </div>
+              <div class="kv-row">
+                <dt class="kv-label">Rủi ro</dt>
+                <dd class="kv-value" data-condition="risk"></dd>
+              </div>
+            </dl>
+            <p class="body-text body-text--mt" data-condition="risk-description" hidden></p>
+            <dl class="kv-list kv-list--mt" data-condition-row="note">
+              <div class="kv-row">
+                <dt class="kv-label">Ghi chú</dt>
+                <dd class="kv-value" data-condition="note"></dd>
+              </div>
+            </dl>
+          </section>
+        </div>
+
+        <div class="detail-col">
+          <section class="card detail-card" aria-labelledby="evidence-heading">
+            <h2 id="evidence-heading" class="card-title--md">Ảnh minh chứng</h2>
+            <div class="evidence-gallery" data-condition="photos"></div>
+          </section>
+
+          <section class="card detail-card" aria-labelledby="audit-heading">
+            <h2 id="audit-heading" class="card-title--md">Thông tin ghi nhận</h2>
+            <dl class="kv-list">
+              <div class="kv-row">
+                <dt class="kv-label">Người ghi nhận</dt>
+                <dd class="kv-value" data-condition="recorded-by"></dd>
+              </div>
+              <div class="kv-row">
+                <dt class="kv-label">Ghi nhận lần đầu</dt>
+                <dd class="kv-value" data-condition="created-at"></dd>
+              </div>
+              <div class="kv-row">
+                <dt class="kv-label">Cập nhật cuối</dt>
+                <dd class="kv-value" data-condition="updated-at"></dd>
+              </div>
+            </dl>
+          </section>
+
+          <section class="card detail-card" aria-labelledby="customer-confirm-heading">
+            <h2 id="customer-confirm-heading" class="card-title--md">Xác nhận khách gần nhất</h2>
+            <div class="badge-row">
+              <span class="status-badge status-badge--amber" data-condition="confirmation-badge">
+                <span class="status-badge__dot" aria-hidden="true"></span>
+                <span data-condition="confirmation-status"></span>
+              </span>
+            </div>
+            <p class="helper-caption" data-condition="confirmation-order"></p>
+            <dl class="kv-list">
+              <div class="kv-row">
+                <dt class="kv-label">Gửi lúc</dt>
+                <dd class="kv-value" data-condition="confirmation-sent"></dd>
+              </div>
+              <div class="kv-row">
+                <dt class="kv-label">Hết hiệu lực</dt>
+                <dd class="kv-value" data-condition="confirmation-expires"></dd>
+              </div>
+            </dl>
+          </section>
+        </div>
+      </div>
+      <p class="empty-state" id="condition-detail-empty" aria-live="polite">Không thể tải dữ liệu tình trạng. Vui lòng tải lại màn hình.</p>
+    </div>
+  </main>
+  <script src="../js/app.js"></script>
+</body>
+</html>

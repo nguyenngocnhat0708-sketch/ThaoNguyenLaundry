@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Khách hàng - Hệ thống quản lý vận hành</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/DanhSachKH.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+  <main class="screen customer-list-screen">
+    <header class="app-bar">
+      <a href="#back" class="app-bar__back back-btn" aria-label="Quay lại">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </a>
+      <h1 class="app-bar__title">Khách hàng</h1>
+      <button class="app-bar__action" id="add-customer" type="button">Thêm mới</button>
+    </header>
+
+    <div class="screen__body customer-list">
+      <label class="search" for="customer-search">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"></circle>
+          <path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+        </svg>
+        <span class="visually-hidden">Tìm khách hàng</span>
+        <input id="customer-search" type="search" placeholder="Họ tên, số điện thoại hoặc mã KH" autocomplete="off">
+      </label>
+
+      <section class="customer-results" aria-label="Danh sách khách hàng">
+        <ul class="customer-list" id="customer-list"></ul>
+        <div class="customer-empty" id="customer-empty" hidden>
+          <strong>Không tìm thấy khách hàng phù hợp.</strong>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="../js/app.js"></script>
+</body>
+</html>

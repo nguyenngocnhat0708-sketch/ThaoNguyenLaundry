@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tra cứu tình trạng ban đầu</title>
+  <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/TraCuuTinhTrang_1.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body class="condition-lookup-body">
+  <main class="screen condition-lookup">
+    <header class="app-bar">
+      <a href="#back" class="app-bar__back" aria-label="Quay lại trang chủ">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </a>
+      <h1 class="app-bar__title">Tra cứu tình trạng ban đầu</h1>
+    </header>
+
+    <div class="screen__body condition-list-page">
+      <label class="search condition-search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"></circle>
+          <path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+        </svg>
+        <input id="condition-search" type="search" aria-label="Tìm theo mã đơn hoặc mã món" placeholder="Mã đơn hoặc mã món" autocomplete="off">
+      </label>
+
+      <p class="list-meta" id="condition-summary" aria-live="polite">Tình trạng chưa tải được.</p>
+
+      <section class="conditions-list" id="condition-list" aria-label="Danh sách tình trạng ban đầu" aria-live="polite"></section>
+      <p class="empty-state" id="condition-empty">Không thể tải danh sách tình trạng. Vui lòng tải lại màn hình.</p>
+    </div>
+  </main>
+  <script src="../js/app.js"></script>
+</body>
+</html>
