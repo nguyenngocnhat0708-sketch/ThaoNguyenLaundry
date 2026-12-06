@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thêm quần áo</title>
+  <link rel="stylesheet" href="S11_ThemQuanAo.css">
+</head>
+<body>
+  <div class="popup-backdrop" id="popup-backdrop">
+    <section class="popup" role="dialog" aria-modal="true" aria-labelledby="popup-title">
+      <header class="popup__header">
+        <h1 class="popup__title" id="popup-title">Thêm quần áo</h1>
+        <button class="popup__close" type="button" data-close aria-label="Đóng">×</button>
+      </header>
+
+      <p class="popup__order" id="order-code">Đơn DH-2611-0057</p>
+      <span class="popup__status">Đang ghi nhận</span>
+
+      <form class="garment-form" id="garment-form">
+        <div class="field">
+          <label class="field__label" for="garment-type">Loại quần áo <span>*</span></label>
+          <input class="field__control" id="garment-type" name="type" type="text" value="Áo sơ mi" required>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="garment-color">Màu sắc <span>*</span></label>
+          <input class="field__control" id="garment-color" name="color" type="text" value="Trắng" required>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="garment-service">Dịch vụ <span>*</span></label>
+          <select class="field__control field__control--select" id="garment-service" name="service">
+            <option value="Giặt ủi" data-price="45000">Giặt ủi</option>
+            <option value="Giặt hấp" data-price="65000">Giặt hấp</option>
+            <option value="Giặt khô" data-price="55000">Giặt khô</option>
+            <option value="Giặt tay + sấy" data-price="70000">Giặt tay + sấy</option>
+          </select>
+        </div>
+
+        <div class="price-summary" aria-live="polite">
+          <span>Đơn giá dịch vụ</span>
+          <strong id="service-price">45.000 ₫</strong>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="garment-note">Ghi chú</label>
+          <textarea class="field__control field__note" id="garment-note" name="note" rows="2" placeholder="Nhập ghi chú cho quần áo"></textarea>
+        </div>
+
+        <div class="popup__actions">
+          <button class="button button--primary" type="submit">Thêm</button>
+          <button class="button button--outline" type="button" data-close>Hủy</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      var form = document.getElementById('garment-form');
+      var service = document.getElementById('garment-service');
+      var price = document.getElementById('service-price');
+      var orderCode = document.getElementById('order-code');
+
+      function formatPrice(value) {
+        return new Intl.NumberFormat('vi-VN').format(value) + ' ₫';
+      }
+
+      function sendToParent(message) {
+        if (window.parent !== window) {
+          window.parent.postMessage(message, window.location.origin);
+        }
+      }
+
+      function updatePrice() {
+        var selectedOption = service.options[service.selectedIndex];
+        price.textContent = formatPrice(Number(selectedOption.dataset.price));
+      }
+
+      service.addEventListener('change', updatePrice);
+
+      document.querySelectorAll('[data-close]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          sendToParent({ type: 'popup:close' });
+        });
+      });
+
+      document.getElementById('popup-backdrop').addEventListener('click', function (event) {
+        if (event.target === event.currentTarget) {
+          sendToParent({ type: 'popup:close' });
+        }
+      });
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+
+        var selectedOption = service.options[service.selectedIndex];
+        var type = document.getElementById('garment-type').value.trim();
+        var color = document.getElementById('garment-color').value.trim();
+
+        sendToParent({
+          type: 'garment:add',
+          garment: {
+            name: type + ' · ' + color,
+            service: selectedOption.value,
+            price: Number(selectedOption.dataset.price),
+            note: document.getElementById('garment-note').value
+          }
+        });
+      });
+
+      window.addEventListener('message', function (event) {
+        if (event.origin !== window.location.origin || event.source !== window.parent) return;
+        if (!event.data || event.data.type !== 'order-context') return;
+
+        orderCode.textContent = 'Đơn ' + event.data.orderCode;
+        document.getElementById('garment-type').focus();
+      });
+
+      window.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') sendToParent({ type: 'popup:close' });
+      });
+    })();
+  </script>
+</body>
+</html>
